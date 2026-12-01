@@ -1,4 +1,4 @@
-import bstr from "github.com/sstadick/goose-bstr@main";
+import bstr from "github.com/sstadick/goose-bstr@v0.4.0";
 import simd_bytes from "github.com/sstadick/goose-simd@v0.2.0";
 
 namespace b = bstr;
@@ -17,7 +17,7 @@ inline fn parse_u16(bytes: const u8[:]) -> u16 {
 // Find the top 3 most common numbers
 fn part_a() {
     let values: u16[1000] = [0; 1000];
-    b::lines(DATA) { line =>
+    b::lines_by_byte(DATA) { line =>
         let number = parse_u16(line);
         values[number] += 1;
     }
@@ -46,7 +46,7 @@ fn part_a() {
 // Find the bottom 3 least common numbers
 fn part_b() {
     let values: u16[1001] = [0; 1001];
-    b::lines(DATA) { line =>
+    b::lines_by_byte(DATA) { line =>
         let number = parse_u16(line);
         values[number] += 1;
     }

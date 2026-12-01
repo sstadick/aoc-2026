@@ -1,5 +1,5 @@
 from extramojo.utils import include_bytes_requires_cache_clear_on_edit
-from bstr import lines
+from bstr import lines_by_byte
 
 # comptime DATA = include_bytes_requires_cache_clear_on_edit["./example.txt"]()
 comptime DATA = include_bytes_requires_cache_clear_on_edit["./inputs/day1_input.txt"]()
@@ -13,7 +13,7 @@ def parse_uint16(bytes: Span[UInt8, _]) -> UInt16:
 
 def part_a():
     var numbers = Array[UInt16, 1000](fill=0)
-    for line in lines(DATA):
+    for line in lines_by_byte(DATA):
         var number = parse_uint16(line)
         numbers[number] += 1 # could go unchecked here?
 
@@ -39,7 +39,7 @@ def part_a():
 
 def part_b():
     var numbers = Array[UInt16, 1001](fill=0)
-    for line in lines(DATA):
+    for line in lines_by_byte(DATA):
         var number = parse_uint16(line)
         numbers[number] += 1 # could go unchecked here?
 
