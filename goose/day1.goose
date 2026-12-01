@@ -61,10 +61,10 @@ fn part_b() {
             three = two;
             two = one;
             one = index as u16;
-        } else if count < values[two] || values[one] == 0 {
+        } else if count < values[two] || values[two] == 0 {
             three = two;
             two = index as u16;
-        } else if count < values[three] || values[one] == 0 {
+        } else if count < values[three] || values[three] == 0 {
             three = index as u16;
         }
     }
@@ -73,5 +73,5 @@ fn part_b() {
 }
 
 fn main() {
-    part_a()
+    part_b()
 }
