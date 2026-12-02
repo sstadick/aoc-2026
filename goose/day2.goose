@@ -31,16 +31,12 @@ const dist_to_table = [
     [1, 2, 3, 4, 5, 6], // 5
 ];
 
+//                                    b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y
+const byte_to_color = [4, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 0, 0, 2];
+
 inline fn color_to_num(byte: u8) -> i64 {
-    match byte {
-        'r' => 0,
-        'o' => 1,
-        'y' => 2,
-        'g' => 3,
-        'b' => 4,
-        'v' => 5,
-        _ => 0, // should never happen
-    }
+    // Tried a match here, but clang doesn't compile it to a lookup table and uses a jump table
+    byte_to_color[byte - 'b']
 }
 
 // Convert instructions back to colors for printing
@@ -127,7 +123,6 @@ fn run_compressed(program: const u8[:]) -> i64 {
             if count[max_dist] > 0 && !used[max_dist] {
                 dist += dist_to_table[current_color][max_dist]; // Transition from previous instr to this instr
                 dist += dist_to_table[max_dist][max_dist] * (count[max_dist] - 1); // All the self-to-self transitions
-
                 current_color = max_dist;
 
                 used[max_dist] = true;
