@@ -14,12 +14,12 @@ const DATA_MAX = 5; // The largest possible data value
 
 // For each instruction, which other instruction is the furthest distance away
 const longest_dist_lookup = [
-    [0, 5, 4, 3, 2, 1], // 1
-    [1, 0, 5, 4, 3, 2], // 2
-    [2, 1, 2, 5, 4, 3], // 3
-    [3, 2, 1, 2, 5, 4], // 4
-    [4, 3, 2, 1, 2, 5], // 5
-    [5, 4, 3, 2, 1, 2], // 6
+    [0, 5, 4, 3, 2, 1], // 0
+    [1, 0, 5, 4, 3, 2], // 1
+    [2, 1, 2, 5, 4, 3], // 2
+    [3, 2, 1, 2, 5, 4], // 3
+    [4, 3, 2, 1, 2, 5], // 4
+    [5, 4, 3, 2, 1, 2], // 5
 ];
 
 const dist_to_table = [
