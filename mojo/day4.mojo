@@ -34,7 +34,6 @@ def find_shortest_substring(instrs: ImmSpan[UInt8, _]) -> type_of(instrs):
     return instrs 
 
 def check_length(instrs: ImmSpan[UInt8, _], length: Int) -> Bool:
-    # actually check when it's _all_ wildcards
     if any_wildcards(instrs[0:length]):
         # the first one MUST match all others, and any others must match eachother
         var first = instrs[0:length]
