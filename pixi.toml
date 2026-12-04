@@ -38,6 +38,15 @@ get = "python get.py"
 t = { cmd = "sh -c 'find ./tests -name test_*.mojo | xargs -I % mojo run -I . -D ASSERT=all %'" }
 format = "mojo format --line-length 100 ."
 
+[feature.gpu.dependencies]
+max-core = "=26.8.0.dev2026112605"
+
+[feature.gpu.tasks]
+day3-gpu = "mojo run mojo/day3_gpu.mojo"
+
+[environments]
+gpu = ["gpu"]
+
 [tasks.build-native]
 cmd = """
 ../../modular/bazel-bin/Mojo/tools/mojo/mojo build --no-max-runtime \

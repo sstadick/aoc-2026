@@ -36,4 +36,14 @@ git clone --depth 1 --branch nightly-2026-12-01-b5f4aba \
     https://github.com/sstadick/mojoverse.git .pixi/mojoverse
 ```
 
+### Day 3 on the GPU
+
+```bash
+pixi run -e gpu day3-gpu
+```
+
+This runs part B on a supported GPU with the same embedded input as `mojo/day3.mojo`.
+Each block takes a starting tree and splits the remaining trees among its threads.
+The GPU runtime is only needed in the `gpu` environment.
+
 ## Goose Days
