@@ -2,7 +2,7 @@
 from extramojo.utils import include_bytes_requires_cache_clear_on_edit
 from bstr import lines_by_byte
 from std.collections import Set
-from bstr import split_str
+from bstr import split_str, trim_end
 
 #comptime DATA = include_bytes_requires_cache_clear_on_edit["./example.txt"]()
 comptime DATA = include_bytes_requires_cache_clear_on_edit["./inputs/day5_input.txt"]()
@@ -13,8 +13,6 @@ def count(needle: UInt8, haystack: Span[UInt8, _]) -> Int:
     for b  in haystack:
         count += 1 if b == needle else 0
     return count
-
-# [9] [*9] [/2] [1->9] [oct] [bksp]
 
 __union FancyOp(ImplicitlyCopyable):
     case Append(UInt8)
@@ -27,11 +25,11 @@ __union FancyOp(ImplicitlyCopyable):
 def parse_ops[N: Int](bytes: ImmSpan[UInt8, _], mut results: Array[FancyOp, N]):
     comptime ZERO = UInt8(ord("0"))
     var idx = 0
-    for op in split_str(bytes, " ".as_bytes()):
+    for op in split_str(trim_end(bytes), " ".as_bytes()):
         if len(op) == 3:
             results[idx] = .Append(op[1] - ZERO)
         elif op[1] == UInt8(ord("*")):
-            results[idx] = .Div(op[2] - ZERO)
+            results[idx] = .Mul(op[2] - ZERO)
         elif op[1] == UInt8(ord("/")):
             results[idx] = .Div(op[2] - ZERO)
         elif op[2] == UInt8(ord("-")):
@@ -55,31 +53,30 @@ struct Screen(ImplicitlyCopyable):
         self.value = initial
 
     @inline(.always)
-    def _apply(mut self, imm op: FancyOp):
+    def apply[overflow_protection: Bool=False](mut self, imm op: FancyOp):
         match op:
             case .Append(value):
+                comptime if overflow_protection:
+                    if UInt32(self.value) * 10 + UInt32(value) > 9999:
+                        return
                 self.append(value)
             case .Mul(value):
+                comptime if overflow_protection:
+                    if UInt32(self.value) * UInt32(value) > 9999:
+                        return
                 self.mul(value)
             case .Div(value):
                 self.div(value)
             case .Flip(a, b):
                 self.flip(a, b)
             case .Octal():
+                comptime if overflow_protection:
+                    # A fifth octal digit won't fit on the display.
+                    if self.value > 0o7777:
+                        return
                 self.octal()
             case .Bksp():
                 self.bksp()
-
-
-    @inline(.always)
-    def apply[overflow_protection: Bool=False](mut self, imm op: FancyOp):
-        comptime if overflow_protection:
-            var before = self.value
-            self._apply(op)        
-            if self.value > 9999:
-                self.value = before
-        else:
-            self._apply(op)
 
     @inline(.always)
     def append(mut self, value: UInt8):
@@ -140,9 +137,9 @@ def part_a():
                 c_screen.apply(c)
                 screens.add(c_screen.value)
 
-    var sum: UInt16 = 0
+    var sum: UInt64 = 0
     for v in screens:
-        sum += v
+        sum += UInt32(v)
 
     print("Answer: ", sum)
 
@@ -169,9 +166,9 @@ def part_b():
     var screens: Set[UInt16] = {}
     walk(Screen(), ops, screens)
 
-    var sum: UInt16 = 0
+    var sum: UInt32 = 0
     for v in screens:
-        sum += v
+        sum += UInt32(v)
 
     print("Answer: ", sum)
 
