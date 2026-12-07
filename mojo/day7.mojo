@@ -175,7 +175,21 @@ def eval(start: Symbol, thunks: Dict[Symbol, Instr], mut env: Environment, imm s
     return env.get(start).value()
 
 def part_a() raises:
-    print("I give up")
+    var strings = InterningTable()
+    var env = Environment()
+    var thunks = parse_instrs(strings, DATA)
+
+    # Pretty print instructions
+    # for instr in thunks.items():
+    #     print(s(strings.id_to_string[instr.key]), t"({instr.key})", " => ", instr.value)
+
+    var x = strings.get_by_string("SHOVEL".as_bytes())
+
+    var answer = eval(x, thunks, env, strings)
+    print(t"Answer: {answer}")
+
+def part_b() raises:
+    print("I give up.")
 
 def main() raises:
     part_a()
