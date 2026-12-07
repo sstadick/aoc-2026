@@ -51,7 +51,7 @@ gpu = ["gpu"]
 cmd = """
 ../../modular/bazel-bin/Mojo/tools/mojo/mojo build --no-max-runtime \
     -I .pixi/mojoverse/packages/extramojo \
-    -I .pixi/mojoverse/packages/mojo-bstr \
+    -I .pixi/mojoverse-bstr/packages/mojo-bstr \
     -I .pixi/mojoverse/packages/mojopt"""
 env = { MODULAR_MOJO_MAX_IMPORT_PATH = "$PIXI_PROJECT_ROOT/../../modular/bazel-bin/Mojo/stdlib/std" }
 
@@ -64,5 +64,5 @@ mojo = "=1.3.0.dev2026112605"
 python = "3.12.*"
 mojopt = { git = "https://github.com/sstadick/mojoverse.git", subdirectory="packages/mojopt", tag="nightly-2026-12-01-b5f4aba"}
 extramojo = { git = "https://github.com/sstadick/mojoverse.git", subdirectory="packages/extramojo", tag="nightly-2026-12-01-b5f4aba" }
-mojo-bstr = { git = "https://github.com/sstadick/mojoverse.git", subdirectory = "packages/mojo-bstr", tag="nightly-2026-12-01-b5f4aba" }
+mojo-bstr = { git = "https://github.com/sstadick/mojoverse.git", subdirectory = "packages/mojo-bstr", tag="nightly-2026-12-06-470807f" }
 
