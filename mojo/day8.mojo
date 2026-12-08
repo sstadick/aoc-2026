@@ -39,6 +39,7 @@ def part_b():
     var length = 16
 
 
+    # Figure out which n is used to reach the needed pwd length
     var pwlen = len(seed)
     var n = 0
     while pwlen < start + length:
@@ -48,12 +49,14 @@ def part_b():
     var needed_n = n - 1
     var needed_len = needed_n * 2
 
+    # Extend the string out to cover the needed n only
     var password = List(seed)
     n = 0
     while len(password) <= needed_len:
         extend(password, n)
         n += 1
 
+    # Build the slice by indexing into the n that would be appended to the very end
     var n_slice = password[needed_n:needed_n*2+1]
     var rev_n_slice = List(reversed(n_slice))
     var slice_start = start - (pwlen - (needed_n + 1))
