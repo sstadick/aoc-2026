@@ -43,16 +43,30 @@ max-core = "=26.8.0.dev2026112605"
 
 [feature.gpu.tasks]
 day3-gpu = "mojo run mojo/day3_gpu.mojo"
+day11-gpu = "mojo run --target-accelerator sm_120 mojo/day11_gpu.mojo"
 
 [environments]
 gpu = ["gpu"]
+
+[tasks.day11]
+description = "Build Day 11 with native thread support"
+cmd = 'mojo build mojo/day11.mojo -Xlinker "-L$CONDA_PREFIX/lib" -Xlinker -lmojo_threads_native -Xlinker -lpthread -o .pixi/day11'
+
+[tasks.plot]
+description = "Plot out.tsv to out.png and display it inline"
+cmd = """
+gnuplot -e "set terminal pngcairo size 1000,600; set output 'out.png'; plot 'out.tsv' using 1:2 with linespoints title 'out'" &&
+pixi exec chafa --format=kitty --size=100x30 out.png
+"""
 
 [tasks.build-native]
 cmd = """
 ../../modular/bazel-bin/Mojo/tools/mojo/mojo build --no-max-runtime \
     -I .pixi/mojoverse/packages/extramojo \
     -I .pixi/mojoverse-bstr/packages/mojo-bstr \
-    -I .pixi/mojoverse/packages/mojopt"""
+    -I .pixi/mojoverse/packages/mojopt \
+    -I .pixi/mojoverse/packages/mojo-threads \
+    -Xlinker -L$CONDA_PREFIX/lib -Xlinker -lmojo_threads_native -Xlinker -lpthread"""
 env = { MODULAR_MOJO_MAX_IMPORT_PATH = "$PIXI_PROJECT_ROOT/../../modular/bazel-bin/Mojo/stdlib/std" }
 
 [target.linux-64.tasks]
@@ -64,5 +78,7 @@ mojo = "=1.3.0.dev2026112605"
 python = "3.12.*"
 mojopt = { git = "https://github.com/sstadick/mojoverse.git", subdirectory="packages/mojopt", tag="nightly-2026-12-01-b5f4aba"}
 extramojo = { git = "https://github.com/sstadick/mojoverse.git", subdirectory="packages/extramojo", tag="nightly-2026-12-01-b5f4aba" }
+mojo-threads = { git = "https://github.com/sstadick/mojoverse.git", subdirectory = "packages/mojo-threads", tag = "nightly-2026-12-01-b5f4aba" }
 mojo-bstr = { git = "https://github.com/sstadick/mojoverse.git", subdirectory = "packages/mojo-bstr", tag="nightly-2026-12-06-470807f" }
+gnuplot = ">=6.0.5,<7"
 

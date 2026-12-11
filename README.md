@@ -49,4 +49,28 @@ This runs part B on a supported GPU with the same embedded input as `mojo/day3.m
 Each block takes a starting tree and splits the remaining trees among its threads.
 The GPU runtime is only needed in the `gpu` environment.
 
+### Day 11B: brute force on the RTX 5080
+
+Use the **Pixi GPU environment** (not `build-native`). The program uses the same
+embedded instructions as `mojo/day11.mojo`. Ranges are inclusive:
+
+```bash
+pixi run -e gpu day11-gpu --range -1000000 1000000
+pixi run -e gpu mojo run --target-accelerator sm_120 mojo/test_day11_gpu.mojo
+# Opt-in: all 2^64 inputs. This is a multi-year run.
+pixi run -e gpu day11-gpu --full
+```
+
+The sweep uses bounded launches, independent candidates per GPU lane and a
+per-block count. Near the signed limits it widens the accumulator to avoid
+wraparound. Every ten seconds it prints the next unchecked input and a running
+count. To continue after an interruption, use `--range NEXT LAST` and add the
+saved count to the new result (use `9223372036854775807` for LAST on a full sweep).
+Use the same program/input when resuming.
+
+The default visible CUDA device must be the 5080. On multi-GPU systems, set
+`CUDA_VISIBLE_DEVICES` to its GPU UUID if needed. If MAX reports an NVML
+version mismatch, make sure the loaded kernel driver and user-space NVIDIA
+libraries match (a reboot after a driver update is usually sufficient).
+
 ## Goose Days
